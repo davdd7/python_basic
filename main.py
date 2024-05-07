@@ -1,1 +1,1 @@
-print('Hello world!')
+print('Меня зовут Дима!')
