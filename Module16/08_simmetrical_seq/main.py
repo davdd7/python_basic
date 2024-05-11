@@ -1,6 +1,7 @@
 # TODO здесь писать код
 
 flag = True
+is_seq = False
 k = 0
 
 num_list = []
@@ -11,9 +12,36 @@ for i in range(amt):
     num = int(input('Число: '))
     num_list.append(num)
 
+# Проверка на симметричность
+
+if flag:
+    k = 0
+    if len(num_list) % 2 == 0:
+        for i_num in range(len(num_list) // 2 - 1, -1, -1):
+            k += 1
+            if num_list[i_num] == num_list[len(num_list) // 2 - 1 + k]:
+                is_seq = True
+            else:
+                is_seq = False
+        if is_seq:
+            print('Последовательность симметрична')
+            flag = False
+
+    elif len(num_list) % 2 != 0:
+        for i_num in range(len(num_list) // 2 - 1, -1, -1):
+            k += 1
+            if num_list[i_num] == num_list[len(num_list) // 2 + k]:
+                is_seq = True
+            else:
+                is_seq = False
+        if is_seq:
+            print('Последовательность симметрична')
+            flag = False
+
 # Если нечётное количество симметричных эл-ов
 
 for i_1 in range(len(num_list) // 2 - 2, len(num_list) - 1):
+    k = 0
     if num_list[i_1 - 1] == num_list[i_1 + 1]:
         for i_2 in range(i_1 - 2, -1, -1):
             k += 1
@@ -43,6 +71,7 @@ if flag:
             break
 
 # Если симметрия отсутствует в последовательности
+
 
 if flag:
     for i_seq_2 in range(len(num_list) - 2, -1, -1):
