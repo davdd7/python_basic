@@ -11,3 +11,22 @@ violator_songs = [
 ]
 
 # TODO здесь писать код
+
+
+special_list = []
+lstg_time = 0
+
+songs_amt = int(input('Сколько песен добавить? '))
+
+for _ in range(songs_amt):
+    print(f'Название {_ + 1}-й песни: ', end='')
+    which_song = input()
+    for songs in violator_songs:
+        if songs[0] == which_song:
+            special_list.append(songs)
+            lstg_time = round(lstg_time + songs[1], 2)
+
+
+print('\nОбщее время звучания песен:', lstg_time)
+
+
