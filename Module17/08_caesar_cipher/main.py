@@ -8,9 +8,13 @@ alphabet = [
 
 def coding(text_in, sft):
     code = ''
-    for i in text:
+    for i in text_in:
         if i != ' ':
-            code += alphabet[alphabet.index(i) + sft]
+            if (alphabet.index(i) + sft) >= len(alphabet):
+                code += alphabet[(alphabet.index(i) + sft) - len(alphabet)]
+            else:
+                code += alphabet[alphabet.index(i) + sft]
+
         else:
             code += ' '
     return code
