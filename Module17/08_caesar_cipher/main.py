@@ -11,7 +11,7 @@ def coding(text_in, sft):
     for i in text_in:
         if i != ' ':
             if (alphabet.index(i) + sft) >= len(alphabet):
-                code += alphabet[(alphabet.index(i) + sft) - len(alphabet)]
+                code += alphabet[(alphabet.index(i) + sft) % len(alphabet)]
             else:
                 code += alphabet[alphabet.index(i) + sft]
 
