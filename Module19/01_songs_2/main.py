@@ -11,3 +11,16 @@ violator_songs = {
 }
 
 # TODO здесь писать код
+
+duration = 0
+
+songs_amt = int(input('Сколько песен выбрать? '))
+
+for _ in range(songs_amt):
+    song = input('Введите название песни: ')
+    if song in violator_songs:
+        duration += violator_songs[song]
+    else:
+        print('Такой песни нет в списке')
+
+print('\nОбщее время звучания песен:', round(duration, 2), 'минуты')
