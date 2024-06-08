@@ -20,25 +20,50 @@ students = {
 }
 
 
-def f(dict):
-    lst = []
-    string = ''
-    for i in dict:
-        lst += (dict[i]['interests'])
-        string += dict[i]['surname']
-    cnt = 0
-    for s in string:
-        cnt += 1
-    return lst, cnt
-
-
-pairs = []
-for i in students:
-    pairs += (i, students[i]['age'])
-
-
-my_lst = f(students)[0]
-l = f(students)[1]
-print(my_lst, l)
+# def f(dict):
+#     lst = []
+#     string = ''
+#     for i in dict:
+#         lst += (dict[i]['interests'])
+#         string += dict[i]['surname']
+#     cnt = 0
+#     for s in string:
+#         cnt += 1
+#     return lst, cnt
+#
+#
+# pairs = []
+# for i in students:
+#     pairs += (i, students[i]['age'])
+#
+#
+# my_lst = f(students)[0]
+# l = f(students)[1]
+# print(my_lst, l)
 
 # TODO исправить код
+
+
+def stud_check_info(stud_dict):
+    interests = set()
+    surname_len = 0
+    for student_id, student_info in stud_dict.items():
+        for _, stud_interests in enumerate(student_info['interests']):
+            interests.add(stud_interests)
+        surname_len += len(student_info['surname'])
+    return surname_len, interests
+
+
+# По заданию написано, что сперва должны выводиться пара ID - возраст
+# Поэтому их не засунул в общую функцию
+
+age_pairs = list()
+for stud_id, stud_info in students.items():
+    age_pairs.append((stud_id, stud_info['age']))
+
+print('Список пар "ID студента — возраст":', age_pairs)
+
+students_surname_len, students_interests_set = stud_check_info(students)
+
+print('Полный список интересов всех студентов:', students_interests_set)
+print('Общая длина всех фамилий студентов:', students_surname_len)
