@@ -45,13 +45,20 @@ students = {
 
 
 def stud_check_info(stud_dict):
-    interests = set()
-    surname_len = 0
-    for student_id, student_info in stud_dict.items():
-        for _, stud_interests in enumerate(student_info['interests']):
-            interests.add(stud_interests)
-        surname_len += len(student_info['surname'])
-    return surname_len, interests
+    if len(stud_dict) != 0:
+        interests = set()
+        surname_len = 0
+        for student_id, student_info in stud_dict.items():
+            try_interest = student_info.get('interests')
+
+            if try_interest:
+                for _, stud_interests in enumerate(try_interest):
+                    interests.add(stud_interests)
+
+            surname_len += len(student_info['surname'])
+        return surname_len, interests
+    else:
+        return 'Ошибка', 'Ошибка'
 
 
 # По заданию написано, что сперва должны выводиться пара ID - возраст
