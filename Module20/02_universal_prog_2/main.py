@@ -10,11 +10,11 @@ def is_prime(number):
 
 
 def prime_index_list(iter_object):
-    new_list = list()
-    for index, value in enumerate(iter_object):
-        if is_prime(index):
-            new_list.append(value)
-    return new_list
+    # new_list = list()
+    # for index, value in enumerate(iter_object):
+    #     if is_prime(index):
+    #         new_list.append(value)
+    return [value for index, value in enumerate(iter_object) if is_prime(index)]
 
 
 print(prime_index_list({'key1': 'val1', 'key2': 'val2', 'key3': 'val3', 'key4': 'val4', 'key5': 'val5'}))
