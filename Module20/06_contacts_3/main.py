@@ -2,10 +2,10 @@
 
 def add_contact(contact_dict_1):
     flag_1 = True
-    name = input('Введите имя и фамилию через пробел: ').split()
+    name = input('Введите имя и фамилию нового контакта (через пробел):').split()
     for i_key, _ in contact_dict_1.items():
         if do_lower_name(name) == do_lower_name(i_key):
-            print('Ошибка! Человек с таким именем уже есть в списке')
+            print('Такой человек уже есть в контактах.')
             flag_1 = False
             break
 
@@ -14,7 +14,7 @@ def add_contact(contact_dict_1):
 
 
 def find_contact(contact_dict_2):
-    surname = input('Введите фамилию для поиска контакта: ')
+    surname = input('Введите фамилию для поиска: ')
     for i_names, phone_numbers in contact_dict_2.items():
         if surname.lower() in do_lower_name(i_names):
             print(i_names[0], i_names[1], phone_numbers)
@@ -30,14 +30,15 @@ def do_lower_name(name_tpl):
 contacts = dict()
 
 while True:
-    print()
-    if len(contacts) > 0:
-        print('Текущий список контактов:')
-        print(contacts)
-    print('1 - чтобы добавить контакт\n2 - чтобы найти по фамилии')
-    what_to_do = input('Введите действие: ')
+    print('Введите номер действия:'
+          '\n1 - чтобы добавить контакт'
+          '\n2 - чтобы найти по фамилии')
+    what_to_do = input('')
+
     if what_to_do == '1':
         add_contact(contacts)
+        print('Текущий словарь контактов:', contacts)
+
     elif what_to_do == '2':
         find_contact(contacts)
     else:
