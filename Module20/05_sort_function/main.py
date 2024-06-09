@@ -7,7 +7,5 @@ def tpl_sorting(tpl_in):
             return tpl_in
     return sorted(tpl_in)
 
-
-tup = (1, -5, 3, 2, [1, 'c', 9])
-
-print(tpl_sorting(tup))
+# tup = (1, -5, 3, 2, [1, 'c', 9])
+# print(tpl_sorting(tup))
