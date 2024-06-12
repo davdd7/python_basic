@@ -24,5 +24,5 @@ def new_sum(numbers, count=0):
     return count
 
 
-b = new_sum((1, [1, 2, 3], 3, {'gf': 3, 1: 2}))
-print(b)
+# b = new_sum((1, [1, 2, 3], 3, {'gf': 3, 1: 2}))
+# print(b)
