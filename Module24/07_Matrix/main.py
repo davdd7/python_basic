@@ -1,6 +1,71 @@
 # TODO здесь писать код
 
 
+class Matrix:
+    def __init__(self, j_line, i_column):
+        self.i_column = i_column
+        self.j_line = j_line
+        self.data = list()
+
+    def __str__(self):
+        a = ''
+        for i, line in enumerate(self.data):
+            for j, num in enumerate(line):
+                a += str(num) + '\t'
+            a += '\n'
+
+        return a
+
+    def add(self, other):
+        if self.i_column == other.i_column and self.j_line == other.j_line:
+            new_matrix = []
+            for i_col, i_val in enumerate(self.data):
+                new_line = []
+                for j_lin, num_lin in enumerate(i_val):
+                    new_line.append(num_lin + other.data[i_col][j_lin])
+                new_matrix.append(new_line)
+            new_matr_obj = Matrix(self.i_column, self.j_line)
+            new_matr_obj.data = new_matrix.copy()
+            return new_matr_obj
+
+    def subtract(self, other):
+        if self.i_column == other.i_column and self.j_line == other.j_line:
+            new_matrix = []
+            for i_col, i_val in enumerate(self.data):
+                new_line = []
+                for j_lin, num_lin in enumerate(i_val):
+                    new_line.append(num_lin - other.data[i_col][j_lin])
+                new_matrix.append(new_line)
+            new_matr_obj = Matrix(self.i_column, self.j_line)
+            new_matr_obj.data = new_matrix.copy()
+            return new_matr_obj
+
+    def multiply(self, other):
+        if self.i_column == other.j_line:
+            new_matrix = []
+            for i_col, i_val in enumerate(self.data):
+                new_line = []
+                for j_lin in range(self.j_line):
+                    new_number = 0
+                    for index, value in enumerate(i_val):
+                        new_number += value * other.data[index][j_lin]
+                    new_line.append(new_number)
+                new_matrix.append(new_line)
+            new_matr_obj = Matrix(self.j_line, self.j_line)
+            new_matr_obj.data = new_matrix.copy()
+            return new_matr_obj
+
+    def transpose(self):
+        new_matrix = []
+        for i_col in range(self.i_column):
+            new_line = []
+            for j_lin in range(self.j_line):
+                new_line.append(self.data[j_lin][i_col])
+
+            new_matrix.append(new_line)
+        new_matr_obj = Matrix(self.j_line, self.j_line)
+        new_matr_obj.data = new_matrix.copy()
+        return new_matr_obj
 
 
 # Примеры работы с классом:
