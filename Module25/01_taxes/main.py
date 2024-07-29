@@ -9,7 +9,7 @@ def have_property(some_prop):
 
     """
     try:
-        answer = input('\nЕсть ли у вас {some_prop}?'.format(some_prop=some_prop))
+        answer = input('\nЕсть ли у вас {some_prop}? '.format(some_prop=some_prop))
         if answer.lower() == 'да':
             return True
         elif answer.lower() == 'нет':
@@ -117,7 +117,7 @@ while True:
         
     """
 
-    user = input('введите Ваше имя: ')
+    user = input('Введите Ваше имя: ')
 
     property_list = ['Квартира', 'Автомобиль', 'Загородный дом']
     new_dict = dict()
@@ -127,7 +127,7 @@ while True:
         if have_property(value):
             while True:
                 try:
-                    cost = int(input('Укажите стоимость {}'.format(value)))
+                    cost = int(input('Укажите стоимость {}: '.format(value)))
                     break
                 except ValueError:
                     print('Ошибка! Ввод должен быть целочисленным!')
@@ -141,7 +141,7 @@ while True:
             new_dict[value] = 0
 
     users_dict[user] = new_dict
-    money = int(input('Сколько у Вас денег, {}?'.format(user)))
+    money = int(input('Сколько у Вас денег, {}?: '.format(user)))
     full_tax = 0
     for key, ite in users_dict[user].items():
         full_tax += round(ite, 2)
@@ -151,4 +151,4 @@ while True:
     if money >= full_tax:
         print('\n{}, Вы можете оплатить налог на имущество!'.format(user))
     else:
-        print('У вас не хватает ещё {} денег!'.format(round(money - full_tax, 2)))
+        print('У вас не хватает ещё {} денег!'.format(round(full_tax - money, 2)))
