@@ -144,11 +144,11 @@ while True:
     money = int(input('Сколько у Вас денег, {}?'.format(user)))
     full_tax = 0
     for key, ite in users_dict[user].items():
-        full_tax += ite
+        full_tax += round(ite, 2)
     print('Общий налог составляет:', full_tax)
     print(users_dict)
 
     if money >= full_tax:
         print('\n{}, Вы можете оплатить налог на имущество!'.format(user))
     else:
-        print('У вас не хватает денег!')
+        print('У вас не хватает ещё {} денег!'.format(round(money - full_tax, 2)))
