@@ -38,7 +38,7 @@ class DepressionError(Exception):
     pass
 
 
-with open(os.path.abspath('karma.log'), 'a', encoding='utf-8') as file:
+with open(os.path.abspath('karma.log'), 'w', encoding='utf-8') as file:
     while KARMA < 500:
         DAY_COUNT += 1
         file.write('День {}: '.format(DAY_COUNT))
