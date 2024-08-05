@@ -1,4 +1,18 @@
 class Hero:
+    """
+    Базовый класс героев
+
+    __hp: здоровье персонажа
+    __power: сила персонажа
+    __is_alive: жизнь персонажа
+
+    Args:
+        name (str): имя персонажа
+
+    Attributes:
+        max_hp (int): здоровье
+        start_power (float): сила
+    """
     # Базовый класс, который не подлежит изменению
     # У каждого наследника будут атрибуты:
     # - Имя
@@ -21,15 +35,39 @@ class Hero:
         self.__is_alive = True
 
     def get_hp(self):
+        """
+        Геттер для здоровья
+
+        :return: здоровье
+        :rtype: float
+        """
         return self.__hp
 
     def set_hp(self, new_value):
+        """
+        Установка значения здоровья
+
+        :param new_value: новое значения здоровья
+
+        """
         self.__hp = max(new_value, 0)
 
     def get_power(self):
+        """
+        Геттер для силы персонажа
+
+        :return: возвращает силу
+        :rtype: float
+        """
         return self.__power
 
     def set_power(self, new_power):
+        """
+        Сеттер силы персонажа
+
+        :param new_power: Новая сила
+
+        """
         self.__power = new_power
 
     def is_alive(self):
@@ -41,11 +79,23 @@ class Hero:
     # Они нужны исключительно для наглядности.
     # Метод make_a_move базового класса могут вызывать только герои, не монстры.
     def attack(self, target):
+        """
+        Метод для нанесения урона
+
+        :param target: цель, которой наносится урон
+
+        """
 
         # Каждый наследник будет наносить урон согласно правилам своего класса
         raise NotImplementedError("Вы забыли переопределить метод Attack!")
 
     def take_damage(self, damage):
+        """
+        Получение урона
+
+        :param damage: урон, который получает персонаж
+
+        """
         # Каждый наследник будет получать урон согласно правилам своего класса
 
         # При этом у всех наследников есть общая логика, которая определяет жив ли объект.
@@ -57,6 +107,13 @@ class Hero:
             self.__is_alive = False
 
     def make_a_move(self, friends, enemies):
+        """
+        Ход персонажа
+
+        :param friends: список команды друзей
+        :param enemies: список команды противников
+
+        """
         print(self.name, 'делает ход')
         # С каждым днём герои становятся всё сильнее.
         self.set_power(self.get_power() + 0.1)
