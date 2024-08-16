@@ -10,7 +10,6 @@ def error_log_generator(path_to_file):
                     yield i_line
 
 
-
 # При помощи модуля os (и функции join) сформируйте пути до файлов work_logs.txt и output.txt в папке data
 # (output.txt может не быть в папке data, но его нужно будет там создать, при помощи кода)
 input_file_path = os.path.join('data', 'work_logs.txt')
