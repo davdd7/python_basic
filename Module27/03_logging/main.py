@@ -28,16 +28,19 @@ def logging(func: Callable) -> Any:
 
 @logging
 def some_func(name):
+    """Функция, которая говорит привет"""
     print('привет! {}'.format(name))
 
 
 @logging
 def some_crashed_func(number):
+    """Это сломанная функция"""
     print('Привет!' + number)
 
 
 @logging
 def some_func_2():
+    """Финальная функция"""
     print('Вот и закончилась программа!')
 
 
