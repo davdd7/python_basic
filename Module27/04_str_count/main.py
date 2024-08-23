@@ -1,5 +1,6 @@
 # TODO здесь писать код
 from typing import Callable, Any
+import functools
 
 
 COUNT = [0]
@@ -7,7 +8,7 @@ COUNT = [0]
 
 def counter(func: Callable) -> Any:
     """Декоратор функции. Считает количество вызовов всех функций"""
-
+    @functools.wraps(func)
     def wrapped_func(*args, **kwargs) -> None:
         COUNT[0] += 1
         print('Начало декорации')
