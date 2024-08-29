@@ -1,19 +1,46 @@
 # TODO здесь писать код
 import time
+from typing import Any
 
 
 class LRUCache:
-    def __init__(self, capacity):
+    """
+    Класс для кэширования данных (сама база кеширования)
+
+    Атрибуты:
+        capacity: int
+            количество данных, которые может поместиться в кэш
+        time_dict: dict
+            словарь для хранения данных от времени
+    """
+    def __init__(self, capacity: int) -> None:
+        """
+        Инициализатор класса
+        """
         self.capacity = capacity
         self.time_dict = dict()
 
-    def print_cache(self):
+    def print_cache(self) -> None:
+        """
+        Функция для печати кешированных данных
+        """
         print('LRUCache:')
         for i_keys, i_values in self.time_dict.items():
             for j_keys, j_values in i_values.items():
                 print(f'{j_keys} : {j_values}')
 
-    def get(self, key):
+    def get(self, key: Any) -> Any:
+        """
+        Функция для получения данных по геттеру и обновления кешированных данных
+
+
+        Параметры:
+            key: Any
+                ключ, по которому достаются данные их кэша (лучше рандомить при большом объеме)
+
+        RETURN:
+            Any
+        """
         time.sleep(0.000001)
         nt = time.time()
         for i_key, i_value in self.time_dict.items():
@@ -24,7 +51,10 @@ class LRUCache:
         return None
 
     @property
-    def cache(self):
+    def cache(self) -> Any:
+        """
+        Геттер для получения самого старого объекта. После его получения - сбрасывает время жизни.
+        """
         time.sleep(0.000001)
         nt = time.time()
         max_dt = 0
@@ -39,7 +69,15 @@ class LRUCache:
         return self.time_dict[nt]
 
     @cache.setter
-    def cache(self, new_elem):
+    def cache(self, new_elem: tuple) -> None:
+        """
+        Сеттер для добавления нового кеша данных
+
+        Params:
+            new_elem: tuple
+                Передаются ключ - значение
+
+        """
         key, value = new_elem
         if len(self.time_dict) < self.capacity:
             time.sleep(0.000001)
