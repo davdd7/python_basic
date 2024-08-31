@@ -15,7 +15,7 @@ def check_permission(user: str) -> Callable:
         Сама функция-декоратор для проверки доступа из списка разрешений пользователей
         """
         @functools.wraps(func)
-        def wrapped_func(*args, **kwargs):
+        def wrapped_func(*args, **kwargs) -> None:
             """
             Обёртка с ошибкой PermissionError
             """
