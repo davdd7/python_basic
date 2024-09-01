@@ -21,7 +21,7 @@ def callback(some_route: str) -> Callable:
             """
             Обёртка. Вызов функции и возврат результата
             """
-            res = func()
+            res = func(*args, **kwargs)
             return res
         return wrapped_func
     return add_route
