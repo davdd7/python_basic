@@ -2,6 +2,7 @@
 
 # Здесь скорректировал вызов функции для декорирования (на примере из вебинара)
 # Тоже выдаёт ошибку, если указать @classmethod и поставить cls
+#
 
 import functools
 from datetime import datetime
@@ -144,3 +145,5 @@ class B(A):
 my_obj = B()
 my_obj.test_sum_1()
 my_obj.test_sum_2()
+
+# Мне кажется, что нужно просто принять, что pycharm выдаёт ошибку. Тогда и спать начну
