@@ -2,7 +2,7 @@
 from collections import Counter
 
 
-def count_unique_characters(msg):
+def count_unique_characters(msg: str) -> int:
     result = list(filter(lambda x: x == 1,
                          map(lambda x: Counter(msg).get(x),
                              Counter(msg))))

@@ -2,7 +2,7 @@
 from collections import Counter
 
 
-def can_be_poly(some_str):
+def can_be_poly(some_str: str) -> bool:
     result = list(filter(lambda x: x % 2 != 0,
                          map(lambda x: Counter(some_str).get(x),
                              Counter(some_str))))
