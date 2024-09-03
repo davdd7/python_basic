@@ -1,9 +1,13 @@
 # TODO здесь писать код
 import requests
 import json
+from typing import Dict, List, Any
 
 
-def pilot_info(pilot):
+def pilot_info(pilot: Dict) -> Dict:
+    """
+    Меняет вывод информации по пилотам в словаре данных
+    """
     new_pilot_info = dict()
     needed_keys_pilot = ['height', 'mass', 'name']
 
@@ -18,32 +22,32 @@ def pilot_info(pilot):
     return new_pilot_info
 
 
-ship_req = requests.get("https://www.swapi.tech/api/starships/12/")
-data = json.loads(ship_req.text)['result']['properties']
-new_data = dict()
-needed_keys_starship = ['starship_class', 'max_atmosphering_speed']
-new_data['ship_name'] = data['name']
+if __name__ == '__main__':
+    # Записываю в data словарь по космокораблю
+    ship_req = requests.get("https://www.swapi.tech/api/starships/12/")
+    data = json.loads(ship_req.text)['result']['properties']
 
-for i_key, i_value in data.items():
+    # Начинаю корректировать словарь корабля и оставлять тольо те данные, которые нужны
+    new_data: Dict[str, Any] = dict()
+    needed_keys_starship: List[str] = ['starship_class', 'max_atmosphering_speed']
+    new_data['ship_name'] = data['name']
 
-    if i_key in needed_keys_starship:
-        new_data[i_key] = i_value
-    if i_key == 'pilots':
-        new_data[i_key] = list()
+    for i_key, i_value in data.items():
 
-        for pilot_url_index, pilot_url_value in enumerate(i_value):
-            pilot_data = json.loads((requests.get(pilot_url_value + '/')).text)['result']['properties']
-            new_data[i_key].append(pilot_info(pilot_data))
+        if i_key in needed_keys_starship:
+            new_data[i_key] = i_value
+        if i_key == 'pilots':
+            new_data[i_key] = list()
 
-with open('x_wing_ship.json', 'w') as file:
-    json.dump(new_data, file, indent=4)
+            for pilot_url_index, pilot_url_value in enumerate(i_value):
+                pilot_data = json.loads((requests.get(pilot_url_value + '/')).text)['result']['properties']
+                new_data[i_key].append(pilot_info(pilot_data))
 
-with open('x_wing_ship.json', 'r') as file:
-    json_file_info = json.load(file)
+    # Записываю в файл json
+    with open('x_wing_ship.json', 'w') as file:
+        json.dump(new_data, file, indent=4)
 
-print(json_file_info)
+    with open('x_wing_ship.json', 'r') as file:
+        json_file_info = json.load(file)
 
-
-
-
-
+    print(json.dumps(json_file_info, indent=4))
