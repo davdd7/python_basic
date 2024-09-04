@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 import time
 
 # Укажите путь к вашему ChromeDriver
-driver_path = r'C:\Users\petro\Downloads\chromedriver_win32\chromedriver.exe'
+driver_path = r'*Здесь удалил путь*\Downloads\chromedriver_win32\chromedriver.exe'
 
 # Создайте экземпляр веб-драйвера
 driver = webdriver.Chrome()
