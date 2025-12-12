@@ -1,0 +1,1 @@
+Обучение python basic
